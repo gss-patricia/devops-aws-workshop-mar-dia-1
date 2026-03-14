@@ -13,25 +13,25 @@ variable "assume_role" {
   })
 
   default = {
-    arn    = "<YOUR_ROLE_ARN>"
+    arn    = "arn:aws:iam::742811856904:role/workshop-march-role"
     region = "us-east-1"
   }
 }
 
 variable "remote_backend" {
   type = object({
-    s3_bucket_name               = string
-    dynamodb_table_name          = string
-    dynamodb_table_billing_mode  = string
-    dynamodb_table_hash_key      = string
-    dynamodb_table_hash_key_type = string
+    s3_bucket_name = string
+    # dynamodb_table_name          = string
+    # dynamodb_table_billing_mode  = string
+    # dynamodb_table_hash_key      = string
+    # dynamodb_table_hash_key_type = string
   })
 
   default = {
-    s3_bucket_name               = "<YOUR-BUCKET-NAME>"
-    dynamodb_table_name          = "workshop-march-state-locking-table"
-    dynamodb_table_billing_mode  = "PAY_PER_REQUEST"
-    dynamodb_table_hash_key      = "LockID"
-    dynamodb_table_hash_key_type = "S"
+    s3_bucket_name = "workshop-march-state-bucket"
+    # dynamodb_table_name          = "workshop-march-state-locking-table"
+    # dynamodb_table_billing_mode  = "PAY_PER_REQUEST"
+    # dynamodb_table_hash_key      = "LockID"
+    # dynamodb_table_hash_key_type = "S"
   }
 }
